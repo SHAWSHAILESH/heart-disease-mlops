@@ -3,6 +3,7 @@
 **Course:** AIMLCZG523 – Machine Learning Operations
 **Dataset:** UCI Heart Disease (Cleveland) — 303 patients × 13 clinical features + binary target
 **Repository:** https://github.com/SHAWSHAILESH/heart-disease-mlops
+**Walk-through video:** [`docs/walkthrough.mp4`](walkthrough.mp4) — 17 scenes, ~1:47, hard-burned subtitles + a side-car [`walkthrough.srt`](walkthrough.srt) captions file (no voice-over, as required).
 
 ---
 

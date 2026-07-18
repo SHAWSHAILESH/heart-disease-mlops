@@ -181,5 +181,20 @@ The pipeline fails on any lint, test, or training error.
 
 ## Report + submission
 
-See [`docs/report.md`](docs/report.md) for the full write-up (EDA, model
-selection, MLflow summary, deployment walkthrough, screenshots).
+- Full write-up: [`docs/report.md`](docs/report.md) — EDA, model selection,
+  MLflow summary, deployment walk-through, screenshots.
+- Walk-through video (no voice, subtitles required by the brief):
+  [`docs/walkthrough.mp4`](docs/walkthrough.mp4) — 17 scenes / ~1:47.
+  Captions are also shipped as a side-car SubRip file
+  [`docs/walkthrough.srt`](docs/walkthrough.srt) so any player (VLC,
+  QuickTime, browsers via `<track kind="subtitles">`) can toggle them.
+  A VP9 copy is available at [`docs/walkthrough.webm`](docs/walkthrough.webm)
+  for platforms that reject `.mp4`.
+
+### Regenerate the video
+
+```bash
+source .venv/bin/activate
+python tools/build_walkthrough_video.py           # rebuilds mp4 + srt + webm
+# outputs land in docs/walkthrough.{mp4,srt,webm}
+```

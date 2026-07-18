@@ -1,0 +1,84 @@
+1
+00:00:00,000 --> 00:00:04,950
+Heart Disease Risk — End-to-End MLOps
+AIMLCZG523 Assignment 01  •  Shailesh Shaw  •  github.com/SHAWSHAILESH/heart-disease-mlops
+
+2
+00:00:05,000 --> 00:00:12,950
+One pipeline, train → serve → monitor
+sklearn Pipeline is the contract shared by training and serving — no train/serve skew.
+
+3
+00:00:13,000 --> 00:00:18,950
+UCI Heart Disease (Cleveland) — 303 patients × 13 features
+Downloaded via data/download.sh.  Missing values only in `ca` and `thal` → median imputation.  Target binarised (severity ≥ 1 → 1).
+
+4
+00:00:19,000 --> 00:00:25,950
+MLflow experiment tracking
+Two runs — logistic_regression and random_forest — with params, CV + test metrics, ROC + confusion-matrix plots, and the fitted sklearn model.
+
+5
+00:00:26,000 --> 00:00:32,950
+Winner: Logistic Regression  •  CV ROC-AUC 0.907  •  test ROC-AUC 0.959
+Best params: C=1.0, penalty=l1.  All 15 metrics (CV + test) and full model logged to MLflow.
+
+6
+00:00:33,000 --> 00:00:39,950
+FastAPI  •  POST /predict, GET /health, GET /model, GET /metrics
+Auto-generated Swagger UI at /docs.  Validates input with Pydantic before hitting the model.
+
+7
+00:00:40,000 --> 00:00:44,950
+Prediction returns label + confidence + probability
+Same sklearn pipeline that trained the model handles preprocessing at inference time.
+
+8
+00:00:45,000 --> 00:00:49,950
+Two-stage Dockerfile on python:3.12-slim
+Wheels built once, runtime image trimmed.  Runs as unprivileged UID 10001 with a Docker HEALTHCHECK.
+
+9
+00:00:50,000 --> 00:00:54,950
+docker compose brings up API + Prometheus + Grafana
+Container reports (healthy) once /health passes the built-in probe.
+
+10
+00:00:55,000 --> 00:01:01,950
+Deployed to local Rancher Desktop k3s
+2 replicas, rolling update, readiness + liveness on /health.  ClusterIP + LoadBalancer + Traefik Ingress.
+
+11
+00:01:02,000 --> 00:01:07,950
+Structured request-id logs, greppable via kubectl logs
+Every request tagged with a UUID via FastAPI middleware and mirrored back in the response header.
+
+12
+00:01:08,000 --> 00:01:12,950
+Reachable via LoadBalancer at 127.0.0.1:8080
+Klipper LB on Rancher/k3s binds the service on localhost — no port-forward needed.
+
+13
+00:01:13,000 --> 00:01:18,950
+Prometheus scrapes the API
+Default HTTP metrics + custom counters:  hd_predictions_total{label}  and  hd_prediction_latency_seconds.
+
+14
+00:01:19,000 --> 00:01:26,950
+Grafana dashboard, auto-provisioned
+Total predictions, disease vs no_disease split, p95 latency, HTTP errors, and per-label throughput time series.
+
+15
+00:01:27,000 --> 00:01:33,950
+GitHub Actions — lint · pytest · train · docker build · kubeconform
+Full pipeline runs on every push.  Model artefact, coverage report and docker-buildx cache are uploaded on every run.
+
+16
+00:01:34,000 --> 00:01:40,950
+Both jobs green in ~3 minutes
+Kubernetes manifests statically validated with kubeconform.  Pipeline fails fast on any lint / test / build error.
+
+17
+00:01:41,000 --> 00:01:46,950
+Reproducible from README.md, top to bottom
+python -m src.train  |  docker build  |  kubectl apply -k deploy/k8s  |  open the Grafana dashboard.   Thanks for watching!
