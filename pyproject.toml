@@ -1,0 +1,18 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+ignore = [
+  "E402",  # module-level imports required after matplotlib.use('Agg')
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"notebooks/*" = ["E402", "E501"]

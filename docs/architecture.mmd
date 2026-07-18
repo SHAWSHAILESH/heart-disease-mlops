@@ -1,0 +1,52 @@
+%% Heart-Disease MLOps – end-to-end architecture
+flowchart LR
+    subgraph "Developer laptop"
+        DEV[Engineer / Notebook<br/>src/*, tests/*]
+        NB[Jupyter EDA<br/>notebooks/01_eda.ipynb]
+    end
+
+    subgraph "Source & CI"
+        GH[GitHub repository<br/>main branch]
+        CI["GitHub Actions<br/>lint · pytest · train · build · kubeconform"]
+    end
+
+    subgraph "Experiment tracking"
+        MLF[(MLflow<br/>SQLite backend<br/>+ ./mlruns artefacts)]
+    end
+
+    subgraph "Model artefact"
+        JB["models/heart_disease_pipeline.joblib<br/>(preprocessor + estimator)"]
+    end
+
+    subgraph "Serving image"
+        DK[Docker image<br/>python:3.12-slim + FastAPI]
+    end
+
+    subgraph "Local Kubernetes (Rancher k3s)"
+        POD1[Pod 1<br/>api]
+        POD2[Pod 2<br/>api]
+        SVC[Service ClusterIP<br/>+ LoadBalancer 8080]
+        ING[Traefik Ingress<br/>heart-disease.localhost]
+        PROM[Prometheus scrape<br/>/metrics]
+        GRAF[Grafana dashboard<br/>latency · throughput · errors]
+    end
+
+    CLIENT[Client<br/>curl / Swagger UI]
+
+    DEV --> GH
+    NB -.reads.-> DEV
+    GH --> CI
+    CI --> JB
+    CI --> DK
+    DEV -->|python -m src.train| MLF
+    DEV --> JB
+    DK -->|bake artefact| JB
+    DK --> POD1
+    DK --> POD2
+    POD1 --> SVC
+    POD2 --> SVC
+    SVC --> ING
+    CLIENT -->|POST /predict| SVC
+    POD1 -.emits.-> PROM
+    POD2 -.emits.-> PROM
+    PROM --> GRAF

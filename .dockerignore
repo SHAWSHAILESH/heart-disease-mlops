@@ -1,0 +1,23 @@
+.git
+.gitignore
+.venv
+.pytest_cache
+.ruff_cache
+.ipynb_checkpoints
+__pycache__
+*.pyc
+
+# Data + notebooks not needed inside the serving image
+data/raw
+data/processed
+notebooks
+mlruns
+mlflow.db
+
+# Local dev noise
+.DS_Store
+.idea
+.vscode
+screenshots
+docs
+tests

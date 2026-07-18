@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-disease-api
+  namespace: heart-disease
+  labels:
+    app: heart-disease-api
+spec:
+  # ClusterIP first – reachable from Prometheus in-cluster. The public
+  # LoadBalancer variant is provided separately as service-lb.yaml so
+  # you can pick one based on your cluster's capabilities (Rancher/k3s
+  # ships Klipper LB; EKS/GKE ship cloud LBs).
+  type: ClusterIP
+  selector:
+    app: heart-disease-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000
+      protocol: TCP

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# MLflow
+mlruns/
+mlflow.db
+mlartifacts/
+
+# Data + models (regenerate via scripts)
+data/raw/
+data/processed/*.csv
+models/*.joblib
+models/*.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Local secrets (never commit)
+.env
+.env.*
+!.env.example
