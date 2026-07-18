@@ -2,7 +2,7 @@
 
 **Course:** AIMLCZG523 – Machine Learning Operations
 **Dataset:** UCI Heart Disease (Cleveland) — 303 patients × 13 clinical features + binary target
-**Repository:** _(to be inserted after publishing to GitHub)_
+**Repository:** https://github.com/SHAWSHAILESH/heart-disease-mlops
 
 ---
 

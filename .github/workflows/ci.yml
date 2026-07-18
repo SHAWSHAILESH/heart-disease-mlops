@@ -105,4 +105,6 @@ jobs:
       - name: Kubernetes manifest lint (kubeconform)
         uses: docker://ghcr.io/yannh/kubeconform:latest
         with:
-          args: -strict -summary deploy/k8s
+          # -skip=Kustomization: kustomization.yaml is a kustomize resource,
+          #   not a core k8s type, so kubeconform has no schema for it.
+          args: -strict -summary -skip=Kustomization deploy/k8s
