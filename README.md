@@ -205,4 +205,5 @@ pip install -r requirements-docs.txt
 
 python tools/build_walkthrough_video.py           # docs/walkthrough.{mp4,srt,webm}
 python tools/build_report_pdf.py                  # docs/report.pdf
+python tools/build_submission_zip.py              # ~/heart-disease-mlops-submission.zip
 ```
