@@ -136,7 +136,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Exclude the .git/ directory (smaller, but loses history).",
     )
+    ap.add_argument(
+        "--slim",
+        action="store_true",
+        help="Portal-friendly build: drops .git AND docs/walkthrough.webm "
+             "(mp4 is kept as the primary video).  Keeps the ZIP <10 MB "
+             "for portals like BITS Taxila that cap attachments at 10 MB.",
+    )
     args = ap.parse_args(argv)
+
+    if args.slim:
+        args.no_git = True
+        EXCLUDE_FILES.append("walkthrough.webm")
 
     out_path = Path(args.out).expanduser().resolve()
     print(f"[zip] project root : {PROJECT_ROOT}")
