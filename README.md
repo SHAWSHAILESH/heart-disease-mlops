@@ -183,6 +183,8 @@ The pipeline fails on any lint, test, or training error.
 
 - Full write-up: [`docs/report.md`](docs/report.md) — EDA, model selection,
   MLflow summary, deployment walk-through, screenshots.
+- Print-ready PDF: [`docs/report.pdf`](docs/report.pdf) — regenerate with
+  `python tools/build_report_pdf.py` (pandoc → HTML → WeasyPrint).
 - Walk-through video (no voice, subtitles required by the brief):
   [`docs/walkthrough.mp4`](docs/walkthrough.mp4) — 17 scenes / ~1:47.
   Captions are also shipped as a side-car SubRip file
@@ -191,10 +193,16 @@ The pipeline fails on any lint, test, or training error.
   A VP9 copy is available at [`docs/walkthrough.webm`](docs/walkthrough.webm)
   for platforms that reject `.mp4`.
 
-### Regenerate the video
+### Regenerate the video / PDF (docs-only tooling)
+
+Optional dependencies live in `requirements-docs.txt` and are **not**
+installed by CI or by the FastAPI runtime image.
 
 ```bash
+brew install ffmpeg pango                         # one-time system deps
 source .venv/bin/activate
-python tools/build_walkthrough_video.py           # rebuilds mp4 + srt + webm
-# outputs land in docs/walkthrough.{mp4,srt,webm}
+pip install -r requirements-docs.txt
+
+python tools/build_walkthrough_video.py           # docs/walkthrough.{mp4,srt,webm}
+python tools/build_report_pdf.py                  # docs/report.pdf
 ```

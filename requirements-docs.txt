@@ -1,0 +1,12 @@
+# Optional dependencies used ONLY for building the walkthrough video and the
+# report PDF.  Kept out of requirements.txt so CI does not need pango/cairo.
+#
+# Install:  pip install -r requirements-docs.txt
+# System:   brew install pango                # needed by weasyprint
+# System:   brew install ffmpeg               # needed by build_walkthrough_video.py
+#
+# Nothing in src/ or tests/ imports any of these.
+
+weasyprint==69.0        # HTML -> PDF for docs/report.pdf
+pymupdf==1.24.14        # optional: rendering PDF pages back to PNG for QA
+pillow>=10.4.0          # image composition for video frames (already ships with matplotlib)

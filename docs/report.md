@@ -314,7 +314,7 @@ The winning model's metrics come directly from
 
 | Deliverable | Location |
 |---|---|
-| GitHub repository | _to be published to your personal GitHub account_ |
+| GitHub repository | https://github.com/SHAWSHAILESH/heart-disease-mlops |
 | Code + Dockerfile + requirements | `src/`, `Dockerfile`, `requirements.txt` |
 | Dataset + download script | `data/raw/`, `data/download.sh` |
 | Notebooks | `notebooks/01_eda.ipynb` |
@@ -325,4 +325,5 @@ The winning model's metrics come directly from
 | Screenshots | `screenshots/` |
 | Written report | `docs/report.md` (this file) |
 | Deployed API access | local Rancher k3s, `http://127.0.0.1:8080/predict` |
-| Video recording | to be attached separately |
+| Video recording | `docs/walkthrough.mp4` (~1:47, 17 scenes) with side-car `docs/walkthrough.srt` captions and a `docs/walkthrough.webm` mirror |
+| Written PDF report | `docs/report.pdf` (generated from this markdown via `tools/build_report_pdf.py`) |
